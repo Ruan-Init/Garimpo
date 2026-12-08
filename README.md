@@ -80,7 +80,7 @@ cp .env.example .env
 | `AI_API_KEY` | **Sim** | — | Chave da API de IA usada para gerar as respostas da conversa. Sem ela, o comando `escutar` não funciona. |
 | `AI_API_URL` | Não | `https://api.openai.com/v1` | URL base da API de IA (OpenAI ou outro provedor compatível). |
 | `AI_MODEL` | Não | `gpt-4o-mini` | Modelo de IA usado nas conversas com os leads. |
-| `GOOGLE_PLACES_API_KEY` | **Sim, para garimpar** | — | Chave do Google Places (Text Search). **Sem ela o `garimpar` não funciona**: o módulo de prospecção usa só o Google Places e aborta com erro claro se a chave faltar — não há busca na web como alternativa. |
+| `GOOGLE_PLACES_API_KEY` | **Sim, para garimpar** | — | Chave da Places API (New) — Text Search. **Sem ela o `garimpar` não funciona**: o módulo de prospecção usa só o Google Places e aborta com erro claro se a chave faltar — não há busca na web como alternativa. Atenção: a Places API (Legacy) não pode mais ser ativada em projetos novos do Google Cloud desde outubro de 2026; a chave precisa ser da Places API (New). |
 | `WHATSAPP_SESSION_DIR` | Não | `./auth_info` | Pasta onde fica salva a sessão do WhatsApp (pareamento por QR). |
 | `NOTIFY_WEBHOOK_URL` | Não | — | URL que recebe um POST com o JSON do handoff quando um lead quer fechar. Serve para avisar o Ruan fora do terminal (ex.: automação que manda a mensagem no WhatsApp dele). Sem ela, o handoff só aparece no console e fica salvo em `data/handoffs.json`. |
 | `LIMITE_DIARIO_ENVIOS` | Não | `15` | Máximo de primeiras abordagens por dia. |
@@ -175,8 +175,10 @@ Lista exata de pendências — sem elas, alguma parte do app não funciona:
 
 - [ ] **Chave da API de IA (`AI_API_KEY`)** — sem ela, o `escutar` não
   responde os leads. É a pendência mais importante.
-- [ ] **Chave do Google Places (`GOOGLE_PLACES_API_KEY`)** — sem ela, o
+- [ ] **Chave da Places API (New) (`GOOGLE_PLACES_API_KEY`)** — sem ela, o
   `garimpar` não busca nenhuma empresa (não há alternativa sem a chave).
+  A chave precisa ser da Places API (New); a versão Legacy não pode mais
+  ser ativada em projetos novos do Google Cloud.
 - [ ] **Parear o WhatsApp com o QR na primeira execução** — sem isso,
   `enviar` e `escutar` não conectam.
 - [ ] **Confirmar os nichos-alvo** — a lista inicial em
